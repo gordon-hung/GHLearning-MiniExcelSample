@@ -1,19 +1,13 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
-  <PropertyGroup>
-    <TargetFramework>net9.0</TargetFramework>
-    <ImplicitUsings>enable</ImplicitUsings>
-    <Nullable>enable</Nullable>
-  </PropertyGroup>
-
   <ItemGroup>
     <None Remove="Resources\RandomUserTemplates.xlsx" />
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="MediatR" Version="12.4.1" />
-    <PackageReference Include="MiniExcel" Version="1.38.0" />
-    <PackageReference Include="System.Linq.Async" Version="6.0.1" />
+    <!-- MediatR 13 起改為商業授權，固定使用最後的 Apache-2.0 版本 12.5.0，請勿升級主版本 -->
+    <PackageReference Include="MediatR" Version="12.5.0" />
+    <PackageReference Include="MiniExcel" Version="2.0.1" />
   </ItemGroup>
 
   <ItemGroup>
