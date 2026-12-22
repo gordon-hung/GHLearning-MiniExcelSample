@@ -14,7 +14,6 @@ public class InfoController : ControllerBase
 	[HttpGet]
 	public async Task<object> GetAsync(
 		[FromServices] IWebHostEnvironment hostingEnvironment,
-		[FromServices] IConfiguration configuration,
 		[FromServices] IOptions<RandomUserOptions> randomUserOptions)
 	{
 		var hostName = Dns.GetHostName();
@@ -31,7 +30,6 @@ public class InfoController : ControllerBase
 			OsVersion = $"{Environment.OSVersion}",
 			Version = Assembly.GetExecutingAssembly().GetName().Version?.ToString(),
 			ProcessCount = Environment.ProcessorCount,
-			ConnectionStrings = configuration.GetSection("ConnectionStrings").GetChildren(),
 			RandomUserOptions = randomUserOptions.Value
 		};
 	}

@@ -2,6 +2,7 @@ using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
 using MiniExcelLibs;
+using Microsoft.AspNetCore.Hosting;
 
 namespace GHLearning.MiniExcelSample.ApiServiceTests;
 
@@ -75,5 +76,16 @@ public sealed class RandomUserControllerTest : IDisposable
 		using var response = await client.GetAsync("/openapi/v1.json");
 
 		Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
+	}
+
+	[Fact]
+	public async Task Info_Does_Not_Expose_Connection_Strings()
+	{
+		using var factory = new IsolatedAppFactory();
+		using var client = factory.WithWebHostBuilder(x => x.UseSetting("ConnectionStrings:Sample", "secret")).CreateClient();
+
+		var info = await client.GetStringAsync("/api/info");
+
+		Assert.DoesNotContain("connectionStrings", info, StringComparison.OrdinalIgnoreCase);
 	}
 }
