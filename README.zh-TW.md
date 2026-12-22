@@ -1,6 +1,6 @@
 # ghlearning-miniexcelsample
 
-[![NuGet](https://img.shields.io/nuget/v/MiniExcel.svg)](https://www.nuget.org/packages/MiniExcel)
+[![.NET](https://github.com/gordon-hung/ghlearning-miniexcelsample/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/ghlearning-miniexcelsample/actions/workflows/dotnet.yml) [![NuGet](https://img.shields.io/nuget/v/MiniExcel.svg)](https://www.nuget.org/packages/MiniExcel) [![codecov](https://codecov.io/github/gordon-hung/ghlearning-miniexcelsample/graph/badge.svg)](https://codecov.io/github/gordon-hung/ghlearning-miniexcelsample)
 
 [English](README.md) | **繁體中文**
 
@@ -33,7 +33,7 @@ GET /api/RandomUser/Export?results=10
 | `GHLearning.MiniExcelSample.Core` | `RandomUserRequestHandler`（範本填入）、`IRandomUserHttpClient`、`UserInfo`、`.xlsx` 範本 |
 | `GHLearning.MiniExcelSample.Repositories` | `RandomUserHttpClient`（具名 `HttpClient` `RandomUserApi`）與 randomuser.me 回應模型 |
 | `GHLearning.MiniExcelSample.ApiService` | `RandomUserController`、`Program.cs` |
-| `test/*` | Core 與 Repository 測試 |
+| `test/*` | Core、Repository 與 API 測試 |
 
 ## 端點
 
@@ -51,6 +51,8 @@ dotnet build
 dotnet test
 dotnet run --project src/GHLearning.MiniExcelSample.ApiService
 ```
+
+測試不會呼叫 randomuser.me：所有請求都由假的 `HttpMessageHandler` 回應。
 
 ## 給 AI agent
 

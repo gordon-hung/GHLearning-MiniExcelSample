@@ -23,6 +23,7 @@ The README explains what this sample demonstrates, how it is organised and how t
   - `src/GHLearning.MiniExcelSample.ApiService/GHLearning.MiniExcelSample.ApiService.csproj` (web)
   - `src/GHLearning.MiniExcelSample.Core/GHLearning.MiniExcelSample.Core.csproj` (library/app)
   - `src/GHLearning.MiniExcelSample.Repositories/GHLearning.MiniExcelSample.Repositories.csproj` (library/app)
+  - `test/GHLearning.MiniExcelSample.ApiServiceTests/GHLearning.MiniExcelSample.ApiServiceTests.csproj` (tests)
   - `test/GHLearning.MiniExcelSample.CoreTests/GHLearning.MiniExcelSample.CoreTests.csproj` (tests)
   - `test/GHLearning.MiniExcelSample.RepositoriesTests/GHLearning.MiniExcelSample.RepositoriesTests.csproj` (tests)
 
@@ -34,7 +35,9 @@ dotnet build
 dotnet test
 ```
 
-CI runs on GitHub Actions: `.github/workflows/dotnet.yml`. Keep the `dotnet-version` in every workflow in line with the target framework.
+Tests must stay isolated: never connect to a real randomuser.me API or any other external service. Replace clients with substitutes or in-memory implementations, and start the app through `IsolatedAppFactory`. Keep line coverage at 80% or above, and make sure `dotnet build` succeeds without new warnings.
+
+CI runs on GitHub Actions: `.github/workflows/codecov.yml`, `.github/workflows/dotnet.yml`. Keep the `dotnet-version` in every workflow in line with the target framework.
 
 ## Conventions
 

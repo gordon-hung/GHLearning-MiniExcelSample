@@ -1,6 +1,6 @@
 # ghlearning-miniexcelsample
 
-[![NuGet](https://img.shields.io/nuget/v/MiniExcel.svg)](https://www.nuget.org/packages/MiniExcel)
+[![.NET](https://github.com/gordon-hung/ghlearning-miniexcelsample/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/ghlearning-miniexcelsample/actions/workflows/dotnet.yml) [![NuGet](https://img.shields.io/nuget/v/MiniExcel.svg)](https://www.nuget.org/packages/MiniExcel) [![codecov](https://codecov.io/github/gordon-hung/ghlearning-miniexcelsample/graph/badge.svg)](https://codecov.io/github/gordon-hung/ghlearning-miniexcelsample)
 
 **English** | [繁體中文](README.zh-TW.md)
 
@@ -33,7 +33,7 @@ GET /api/RandomUser/Export?results=10
 | `GHLearning.MiniExcelSample.Core` | `RandomUserRequestHandler` (template fill), `IRandomUserHttpClient`, `UserInfo`, the `.xlsx` template |
 | `GHLearning.MiniExcelSample.Repositories` | `RandomUserHttpClient` (named `HttpClient` `RandomUserApi`) and randomuser.me response models |
 | `GHLearning.MiniExcelSample.ApiService` | `RandomUserController`, `Program.cs` |
-| `test/*` | Core and repository tests |
+| `test/*` | Core, repository and API tests |
 
 ## Endpoints
 
@@ -51,6 +51,8 @@ dotnet build
 dotnet test
 dotnet run --project src/GHLearning.MiniExcelSample.ApiService
 ```
+
+The tests never call randomuser.me: a stub `HttpMessageHandler` answers every request.
 
 ## For AI agents
 
