@@ -1,6 +1,6 @@
-# ghlearning-miniexcelsample
+# ghlearning-miniexcel-sample
 
-[![.NET](https://github.com/gordon-hung/ghlearning-miniexcelsample/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/ghlearning-miniexcelsample/actions/workflows/dotnet.yml) [![NuGet](https://img.shields.io/nuget/v/MiniExcel.svg)](https://www.nuget.org/packages/MiniExcel) [![codecov](https://codecov.io/github/gordon-hung/ghlearning-miniexcelsample/graph/badge.svg)](https://codecov.io/github/gordon-hung/ghlearning-miniexcelsample)
+[![.NET](https://github.com/gordon-hung/ghlearning-miniexcel-sample/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/ghlearning-miniexcel-sample/actions/workflows/dotnet.yml) [![NuGet](https://img.shields.io/nuget/v/MiniExcel.svg)](https://www.nuget.org/packages/MiniExcel) [![codecov](https://codecov.io/github/gordon-hung/ghlearning-miniexcel-sample/graph/badge.svg)](https://codecov.io/github/gordon-hung/ghlearning-miniexcel-sample)
 
 [English](README.md) | **繁體中文**
 
